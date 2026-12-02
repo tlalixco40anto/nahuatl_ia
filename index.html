@@ -42,7 +42,11 @@
   <p id="estado">Esperando...</p>
 
   <audio id="reproductor" controls></audio>
-<button id="enviarAudio" onclick="enviarAudio()">
+<label>
+  <input type="checkbox" id="consentimientoAudio">
+  Autorizo que mi audio sea enviado a NAHUATL IA para revisión lingüística y almacenamiento en audios pendientes de revisión.
+</label>
+  <button id="enviarAudio" onclick="enviarAudio()">
   📤 Enviar audio
 </button>
   <p>
