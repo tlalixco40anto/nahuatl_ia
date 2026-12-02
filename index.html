@@ -12,7 +12,7 @@
 
   <p>Ma yolihui to tlajtol.</p>
 
-  <button onclick="iniciarGrabacion()">
+
    <h2>Ficha del hablante</h2>
 
 <label>Nombre o seudónimo:</label><br>
@@ -31,9 +31,10 @@
   <input type="checkbox" id="consentimiento">
   Autorizo que NAHUATL IA almacene y revise esta grabación para su proyecto de preservación lingüística.
 </label>
-<br><br>
-    🎙️ Iniciar grabación
-  </button>
+<<br><br>
+<button onclick="iniciarGrabacion()">
+  🎙️ Iniciar grabación
+</button>
 
   <button onclick="detenerGrabacion()">
     ⏹️ Detener grabación
@@ -233,20 +234,8 @@ lista.appendChild(nuevoEnlace);
   lector.readAsDataURL(archivoAudio);
 }
 
-  const consentimiento = document.getElementById("consentimientoAudio");
+  
 
-  if (!consentimiento || !consentimiento.checked) {
-    alert("Debes autorizar el envío del audio.");
-    return;
-  }
-
-  if (archivoAudio.size > 8 * 1024 * 1024) {
-    alert("El audio supera el límite de 8 MB.");
-    return;
-  }
-
-  alert("Consentimiento confirmado. El envío se configurará en el siguiente paso.");
-}
   </script>
 </body>
 </html>
