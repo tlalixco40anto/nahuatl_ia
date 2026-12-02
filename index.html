@@ -167,6 +167,26 @@ lista.appendChild(nuevoEnlace);
         grabadora.stop();
       }
     }
+    async function enviarAudio() {
+  if (!archivoAudio) {
+    alert("Primero realiza una grabación.");
+    return;
+  }
+
+  const consentimiento = document.getElementById("consentimientoAudio");
+
+  if (!consentimiento || !consentimiento.checked) {
+    alert("Debes autorizar el envío del audio.");
+    return;
+  }
+
+  if (archivoAudio.size > 8 * 1024 * 1024) {
+    alert("El audio supera el límite de 8 MB.");
+    return;
+  }
+
+  alert("Consentimiento confirmado. El envío se configurará en el siguiente paso.");
+}
   </script>
 </body>
 </html>
