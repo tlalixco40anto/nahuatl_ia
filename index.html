@@ -167,11 +167,71 @@ lista.appendChild(nuevoEnlace);
         grabadora.stop();
       }
     }
-    async function enviarAudio() {
+   async function enviarAudio() {
   if (!archivoAudio) {
     alert("Primero realiza una grabación.");
     return;
   }
+
+  const consentimiento =
+    document.getElementById("consentimientoAudio");
+
+  if (!consentimiento || !consentimiento.checked) {
+    alert("Debes autorizar el envío del audio.");
+    return;
+  }
+
+  if (archivoAudio.size > 8 * 1024 * 1024) {
+    alert("El audio supera el límite de 8 MB.");
+    return;
+  }
+
+  const estado = document.getElementById("estado");
+
+  estado.textContent = "Preparando el audio...";
+
+  const lector = new FileReader();
+
+  lector.onload = async function () {
+    try {
+      const base64 = lector.result.split(",")[1];
+
+      estado.textContent = "Enviando audio...";
+
+      const respuesta = await fetch(
+        "https://script.google.com/macros/s/AKfycbw8DqlJqQ90bOPJOxMpQ82L6eNum6chMaT4XBlq1j1qlek4zMrEvJOBkGSb1vXU_2QX0g/exec",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify({
+            audio: base64,
+            tipo: archivoAudio.type || "audio/webm"
+          })
+        }
+      );
+
+      const resultado = await respuesta.json();
+
+      if (resultado.correcto) {
+        estado.textContent = "Audio recibido correctamente.";
+        alert("¡Audio enviado a revisión!");
+      } else {
+        throw new Error(resultado.error || "No se pudo guardar el audio.");
+      }
+
+    } catch (error) {
+      estado.textContent = "No se pudo confirmar el envío: " + error.message;
+    }
+  };
+
+  lector.onerror = function () {
+    estado.textContent = "No se pudo leer el archivo de audio.";
+  };
+
+  lector.readAsDataURL(archivoAudio);
+}
 
   const consentimiento = document.getElementById("consentimientoAudio");
 
